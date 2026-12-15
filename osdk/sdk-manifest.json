@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-351-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3515",
+  "ontologySha256": "bea97469d5ec997dc243405b7b8296c39a6208592423797edc1f8f77c1cb3e03",
+  "ontologyMetadataSha256": "b8ee3451c1b0db17cc3eff0c26184d844aa5d94b8183a81470b79d931f18d629",
+  "sdkTreeSha256": "6303eb3bd80ef1c3f863b8289cbbdf2669595881d7e67afebd004ec0f29944a2",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4785ab1573d08dcf961f8f178d0380e55efc5a7e00a87e2d18367ede412dd9a6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "def1d21ffcd2d52961f3af2fea63d859ffb31736502950d6f197662c2a9e1dcd"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "8846cc3214a67b7566fa74ef53fbc34edbbe1ee5ed475f45f1fcce1d824730b5"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "6b1b8ca6175aefdb9df6b0100a9079dbea47ee61c757eea2c222454e3fad4f3d"
+    },
+    {
+      "path": "sdk/ontology/actions/enforceMarketConduct.ts",
+      "sha256": "484fef2ce453d5dbef56c09ab2f4d0cdab81d9ab538a9c2223dd5a59db9ce255"
+    },
+    {
+      "path": "sdk/ontology/actions/placeEnergyTradeOrder.ts",
+      "sha256": "dc830a5b415fba41f75eb4fc0b89f9373b9862658758f18626be2c71882ab26a"
+    },
+    {
+      "path": "sdk/ontology/actions/recordMeteringReading.ts",
+      "sha256": "a13974c28542f7677bb67e362a99a783e7ac55ce3da3f5d63c65f692a700a22b"
+    },
+    {
+      "path": "sdk/ontology/actions/registerTradeParticipant.ts",
+      "sha256": "b65cba043085b1457b4e1963df8f534cf033f62ce95f1e7f0d112a7e5919090c"
+    },
+    {
+      "path": "sdk/ontology/actions/settleMatchingSession.ts",
+      "sha256": "3647d6c4691ab6aea226eca7ef4cda9790ddb38af4a3417f0fc8fec1e2a42fa5"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "10c8a24cc4d6a17091cbce27614d4fc35be7bd0ac417292e0419804bab3f1300"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "9a5bbf5c5e651af287d6054a592be9d8d2e74f8e1501b9f0643fa472953b7025"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "f90471805888c8b8cc84be44f0f2a3759292e7b81b9b3ad763f402f74c01a5ac"
+    },
+    {
+      "path": "sdk/ontology/objects/EnergyTradeOrder.ts",
+      "sha256": "1305899eb0811776094cc71ef30c4490f73aa7b24e491b8a931d040fb8001d5c"
+    },
+    {
+      "path": "sdk/ontology/objects/MarketConductGovernor.ts",
+      "sha256": "b21f57360b6670452ec59b774d1eb988f136d7f450e475f4b9774423be62974e"
+    },
+    {
+      "path": "sdk/ontology/objects/MatchingEngineSession.ts",
+      "sha256": "0b7a15e2ddf6faddb132ee60b3c1add64586d4c21a32e49c97492c0b56fd418a"
+    },
+    {
+      "path": "sdk/ontology/objects/MeteringRecord.ts",
+      "sha256": "f75c89a62f2edbc00f287dff418624799eb665dea18c1c357e21a4fa1189ef55"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeParticipant.ts",
+      "sha256": "c0877eaab294feb37b6903967682930b2a09077caeb24c39300d3879379f1c40"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
