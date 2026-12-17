@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnergyTradeOrder } from './EnergyTradeOrder.js';
+import type { Isic3515SchemeEntry } from './Isic3515SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MatchingEngineSession {
+export namespace Isic3515Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isSettled'
-    | 'orderId'
-    | 'sessionEndTimestamp'
-    | 'sessionId'
-    | 'sessionStartTimestamp'
-    | 'totalMatchedKwh'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly order: $SingleLinkAccessor<EnergyTradeOrder>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3515SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -62,39 +70,39 @@ export namespace MatchingEngineSession {
     /**
      *   property status: active
      *
-     *   display name: 'IsSettled'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isSettled: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'ReceiptId'
      */
-    readonly orderId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SessionEndTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionEndTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RootCid'
      */
-    readonly sessionId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionStartTimestamp'
+     *   display name: 'SchemeEntryId'
      */
-    readonly sessionStartTimestamp: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalMatchedKwh'
+     *   display name: 'StorageBackend'
      */
-    readonly totalMatchedKwh: $PropType['double'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace MatchingEngineSession {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MatchingEngineSession, MatchingEngineSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3515Receipt, Isic3515Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MatchingEngineSession.Props = keyof MatchingEngineSession.Props,
-  > = $Osdk.Instance<MatchingEngineSession, OPTIONS, K>;
+    K extends keyof Isic3515Receipt.Props = keyof Isic3515Receipt.Props,
+  > = $Osdk.Instance<Isic3515Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MatchingEngineSession.Props = keyof MatchingEngineSession.Props,
+    K extends keyof Isic3515Receipt.Props = keyof Isic3515Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MatchingEngineSession extends $ObjectTypeDefinition {
+export interface Isic3515Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MatchingEngineSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isic3515Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MatchingEngineSession.ObjectSet;
-    props: MatchingEngineSession.Props;
-    linksType: MatchingEngineSession.Links;
-    strictProps: MatchingEngineSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'MatchingEngineSession';
-    description: 'A session of the matching engine that pairs buy and sell orders for electricity.';
-    displayName: 'Matching Engine Session';
+    objectSet: Isic3515Receipt.ObjectSet;
+    props: Isic3515Receipt.Props;
+    linksType: Isic3515Receipt.Links;
+    strictProps: Isic3515Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3515Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3515.';
+    displayName: 'ISIC-3515 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface MatchingEngineSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      order: $ObjectMetadata.Link<EnergyTradeOrder, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic3515SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,39 +205,39 @@ export interface MatchingEngineSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSettled'
+       *   display name: 'OntologyVerificationState'
        */
-      isSettled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'ReceiptId'
        */
-      orderId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionEndTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionEndTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RootCid'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionStartTimestamp'
+       *   display name: 'SchemeEntryId'
        */
-      sessionStartTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalMatchedKwh'
+       *   display name: 'StorageBackend'
        */
-      totalMatchedKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface MatchingEngineSession extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.MatchingEngineSession';
+    rid: 'ri.Isic3515Receipt';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MatchingEngineSession = {
+export const Isic3515Receipt = {
   type: 'object',
-  apiName: 'MatchingEngineSession',
+  apiName: 'Isic3515Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MatchingEngineSession',
+    rid: 'ri.Isic3515Receipt',
   },
-} satisfies MatchingEngineSession & { internalDoNotUseMetadata: { rid: string } } as MatchingEngineSession;
+} satisfies Isic3515Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3515Receipt;

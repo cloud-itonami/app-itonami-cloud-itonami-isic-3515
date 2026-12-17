@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TradeParticipant } from './TradeParticipant.js';
-import type { MatchingEngineSession } from './MatchingEngineSession.js';
+import type { Isic3515ConceptNode } from './Isic3515ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EnergyTradeOrder {
+export namespace Isic3515CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isFilled'
-    | 'orderDirection'
-    | 'orderId'
-    | 'orderTimestamp'
-    | 'pricePerKwh'
-    | 'quantityKwh'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly participant: $SingleLinkAccessor<TradeParticipant>;
-    readonly sessions: MatchingEngineSession.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic3515ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -47,15 +58,15 @@ export namespace EnergyTradeOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +82,33 @@ export namespace EnergyTradeOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsFilled'
+     *   display name: 'MappingRelation'
      */
-    readonly isFilled: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderDirection'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly orderDirection: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly orderId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderTimestamp'
+     *   display name: 'TargetConceptCode'
      */
-    readonly orderTimestamp: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PricePerKwh'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly pricePerKwh: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'QuantityKwh'
-     */
-    readonly quantityKwh: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace EnergyTradeOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EnergyTradeOrder, EnergyTradeOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3515CrosswalkEdge, Isic3515CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnergyTradeOrder.Props = keyof EnergyTradeOrder.Props,
-  > = $Osdk.Instance<EnergyTradeOrder, OPTIONS, K>;
+    K extends keyof Isic3515CrosswalkEdge.Props = keyof Isic3515CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic3515CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EnergyTradeOrder.Props = keyof EnergyTradeOrder.Props,
+    K extends keyof Isic3515CrosswalkEdge.Props = keyof Isic3515CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EnergyTradeOrder extends $ObjectTypeDefinition {
+export interface Isic3515CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EnergyTradeOrder';
-  primaryKeyApiName: 'orderId';
+  apiName: 'Isic3515CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EnergyTradeOrder.ObjectSet;
-    props: EnergyTradeOrder.Props;
-    linksType: EnergyTradeOrder.Links;
-    strictProps: EnergyTradeOrder.StrictProps;
-    requiredProps: 'orderId';
-    apiName: 'EnergyTradeOrder';
-    description: 'A buy or sell order for electricity placed by a trade participant on the exchange.';
-    displayName: 'Energy Trade Order';
+    objectSet: Isic3515CrosswalkEdge.ObjectSet;
+    props: Isic3515CrosswalkEdge.Props;
+    linksType: Isic3515CrosswalkEdge.Links;
+    strictProps: Isic3515CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic3515CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-3515 concepts to external registries.';
+    displayName: 'ISIC-3515 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,30 @@ export interface EnergyTradeOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      participant: $ObjectMetadata.Link<TradeParticipant, false>;
-      sessions: $ObjectMetadata.Link<MatchingEngineSession, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic3515ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'orderId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,15 +193,15 @@ export interface EnergyTradeOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +217,33 @@ export interface EnergyTradeOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsFilled'
+       *   display name: 'MappingRelation'
        */
-      isFilled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderDirection'
+       *   display name: 'OntologyVerificationState'
        */
-      orderDirection: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderId'
+       *   display name: 'RepositoryAnchorId'
        */
-      orderId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderTimestamp'
+       *   display name: 'TargetConceptCode'
        */
-      orderTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PricePerKwh'
+       *   display name: 'TargetSchemeCode'
        */
-      pricePerKwh: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'QuantityKwh'
-       */
-      quantityKwh: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface EnergyTradeOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.EnergyTradeOrder';
+    rid: 'ri.Isic3515CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'orderId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EnergyTradeOrder = {
+export const Isic3515CrosswalkEdge = {
   type: 'object',
-  apiName: 'EnergyTradeOrder',
+  apiName: 'Isic3515CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'orderId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EnergyTradeOrder',
+    rid: 'ri.Isic3515CrosswalkEdge',
   },
-} satisfies EnergyTradeOrder & { internalDoNotUseMetadata: { rid: string } } as EnergyTradeOrder;
+} satisfies Isic3515CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic3515CrosswalkEdge;
